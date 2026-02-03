@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-# TODO: Ensure this is the correct GitHub homepage where releases can be downloaded for poof.
 GH_REPO="https://github.com/pirafrank/poof"
 TOOL_NAME="poof"
 TOOL_TEST="poof --version"
@@ -10,6 +9,33 @@ TOOL_TEST="poof --version"
 fail() {
 	echo -e "asdf-$TOOL_NAME: $*"
 	exit 1
+}
+
+get_platform_target() {
+	local os arch
+	os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+	arch="$(uname -m)"
+
+	case "$os" in
+		linux)
+			case "$arch" in
+				x86_64) echo "x86_64-unknown-linux-gnu" ;;
+				aarch64|arm64) echo "aarch64-unknown-linux-gnu" ;;
+				i686) echo "i686-unknown-linux-gnu" ;;
+				*) fail "Unsupported architecture: $arch" ;;
+			esac
+			;;
+		darwin)
+			case "$arch" in
+				x86_64) echo "x86_64-apple-darwin" ;;
+				arm64|aarch64) echo "aarch64-apple-darwin" ;;
+				*) fail "Unsupported macOS architecture: $arch" ;;
+			esac
+			;;
+		*)
+			fail "Unsupported operating system: $os"
+			;;
+	esac
 }
 
 curl_opts=(-fsSL)
@@ -31,20 +57,19 @@ list_github_tags() {
 }
 
 list_all_versions() {
-	# TODO: Adapt this. By default we simply list the tag names from GitHub releases.
-	# Change this function if poof has other means of determining installable versions.
 	list_github_tags
 }
 
 download_release() {
-	local version filename url
+	local version filename url platform_target asset_name
 	version="$1"
 	filename="$2"
 
-	# TODO: Adapt the release URL convention for poof
-	url="$GH_REPO/archive/v${version}.tar.gz"
+	platform_target="$(get_platform_target)"
+	asset_name="$TOOL_NAME-${version}-${platform_target}.tar.gz"
+	url="$GH_REPO/releases/download/v${version}/${asset_name}"
 
-	echo "* Downloading $TOOL_NAME release $version..."
+	echo "* Downloading $TOOL_NAME release $version for $platform_target..."
 	curl "${curl_opts[@]}" -o "$filename" -C - "$url" || fail "Could not download $url"
 }
 
@@ -61,7 +86,6 @@ install_version() {
 		mkdir -p "$install_path"
 		cp -r "$ASDF_DOWNLOAD_PATH"/* "$install_path"
 
-		# TODO: Assert poof executable exists.
 		local tool_cmd
 		tool_cmd="$(echo "$TOOL_TEST" | cut -d' ' -f1)"
 		test -x "$install_path/$tool_cmd" || fail "Expected $install_path/$tool_cmd to be executable."

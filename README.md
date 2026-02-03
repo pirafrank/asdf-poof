@@ -1,6 +1,8 @@
 <div align="center">
 
-# asdf-poof [![Build](https://github.com/pirafrank/asdf-poof/actions/workflows/build.yml/badge.svg)](https://github.com/pirafrank/asdf-poof/actions/workflows/build.yml) [![Lint](https://github.com/pirafrank/asdf-poof/actions/workflows/lint.yml/badge.svg)](https://github.com/pirafrank/asdf-poof/actions/workflows/lint.yml)
+# asdf-poof
+
+[![Build](https://github.com/pirafrank/asdf-poof/actions/workflows/build.yml/badge.svg)](https://github.com/pirafrank/asdf-poof/actions/workflows/build.yml) [![Lint](https://github.com/pirafrank/asdf-poof/actions/workflows/lint.yml/badge.svg)](https://github.com/pirafrank/asdf-poof/actions/workflows/lint.yml)
 
 [poof](https://github.com/pirafrank/poof) plugin for the [asdf version manager](https://asdf-vm.com).
 
@@ -15,10 +17,7 @@
 
 # Dependencies
 
-**TODO: adapt this section**
-
-- `bash`, `curl`, `tar`, and [POSIX utilities](https://pubs.opengroup.org/onlinepubs/9699919799/idx/utilities.html).
-- `SOME_ENV_VAR`: set this environment variable in your shell config to load the correct version of tool x.
+- Any platform asdf runs on.
 
 # Install
 
@@ -58,3 +57,4 @@ Contributions of any kind welcome! See the [contributing guide](contributing.md)
 # License
 
 See [LICENSE](LICENSE) © [Francesco Pira](https://github.com/pirafrank/)
+
