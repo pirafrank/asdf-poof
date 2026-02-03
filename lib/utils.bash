@@ -17,24 +17,24 @@ get_platform_target() {
 	arch="$(uname -m)"
 
 	case "$os" in
-		linux)
-			case "$arch" in
-				x86_64) echo "x86_64-unknown-linux-gnu" ;;
-				aarch64|arm64) echo "aarch64-unknown-linux-gnu" ;;
-				i686) echo "i686-unknown-linux-gnu" ;;
-				*) fail "Unsupported architecture: $arch" ;;
-			esac
-			;;
-		darwin)
-			case "$arch" in
-				x86_64) echo "x86_64-apple-darwin" ;;
-				arm64|aarch64) echo "aarch64-apple-darwin" ;;
-				*) fail "Unsupported macOS architecture: $arch" ;;
-			esac
-			;;
-		*)
-			fail "Unsupported operating system: $os"
-			;;
+	linux)
+		case "$arch" in
+		x86_64) echo "x86_64-unknown-linux-gnu" ;;
+		aarch64 | arm64) echo "aarch64-unknown-linux-gnu" ;;
+		i686) echo "i686-unknown-linux-gnu" ;;
+		*) fail "Unsupported architecture: $arch" ;;
+		esac
+		;;
+	darwin)
+		case "$arch" in
+		x86_64) echo "x86_64-apple-darwin" ;;
+		arm64 | aarch64) echo "aarch64-apple-darwin" ;;
+		*) fail "Unsupported macOS architecture: $arch" ;;
+		esac
+		;;
+	*)
+		fail "Unsupported operating system: $os"
+		;;
 	esac
 }
 
@@ -64,6 +64,10 @@ download_release() {
 	local version filename url platform_target asset_name
 	version="$1"
 	filename="$2"
+
+	if [[ "$version" == "latest" ]]; then
+		version="$(list_github_tags | sort_versions | tail -n 1)"
+	fi
 
 	platform_target="$(get_platform_target)"
 	asset_name="$TOOL_NAME-${version}-${platform_target}.tar.gz"
