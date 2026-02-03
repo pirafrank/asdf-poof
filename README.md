@@ -24,12 +24,10 @@
 Plugin:
 
 ```shell
-asdf plugin add poof
-# or
 asdf plugin add poof https://github.com/pirafrank/asdf-poof.git
 ```
 
-poof:
+For asdf <= 0.15:
 
 ```shell
 # Show all installable versions
@@ -45,8 +43,28 @@ asdf global poof latest
 poof --version
 ```
 
-Check [asdf](https://github.com/asdf-vm/asdf) readme for more instructions on how to
-install & manage versions.
+For asdf 0.16+:
+
+```shell
+# Show all installable versions
+asdf list all poof
+
+# Install specific version
+asdf install poof latest
+
+# Set a version globally (on your ~/.tool-versions file)
+asdf set --home poof latest
+
+# Now poof commands are available
+poof --version
+```
+
+
+References:
+
+- [asdf](https://github.com/asdf-vm/asdf) readme for more instructions on how to
+install & manage versions
+- asdf 0.16 [migration guide](https://asdf-vm.com/guide/upgrading-to-v0-16.html).
 
 # Contributing
 
